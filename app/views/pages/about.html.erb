@@ -1,3 +1,11 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
-<%= link_to "Home", root_path %>
+<div class="container py-4">
+  <h1>Sobre o projeto</h1>
+  <p>
+    Este projeto Ruby on Rails busca anuncios reais de carros baratos na internet
+    e exibe os resultados em uma pagina web simples.
+  </p>
+  <p>
+    A busca utiliza filtros de termo, preco maximo e CEP/ZIP para facilitar a comparacao.
+  </p>
+  <%= link_to "Voltar para busca", root_path, class: "btn btn-primary" %>
+</div>
