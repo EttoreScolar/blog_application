@@ -1,9 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  title: MyString
-  body: MyText
+  title: Primeiro Post de Teste
+  body: Esse e um corpo de teste com tamanho suficiente para passar na validacao.
 
 two:
-  title: MyString
-  body: MyText
+  title: Segundo Post de Teste
+  body: Outro corpo valido para os testes automatizados do scaffold de posts.

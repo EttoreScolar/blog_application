@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
   test "should get home" do
