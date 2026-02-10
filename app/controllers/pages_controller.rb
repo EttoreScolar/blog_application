@@ -1,17 +1,17 @@
 class PagesController < ApplicationController
-  DEFAULT_MAX_PRICE = AutotraderCarSearch::DEFAULT_MAX_PRICE
-  DEFAULT_ZIP = AutotraderCarSearch::DEFAULT_ZIP
+  DEFAULT_MAX_PRICE = LandAuctionSearch::DEFAULT_MAX_PRICE
+  DEFAULT_ZIP = LandAuctionSearch::DEFAULT_ZIP
 
   def home
     @search_submitted = params[:search].present?
     @query = params[:query].to_s.strip
     @max_price = sanitize_max_price(params[:max_price])
     @zip = params[:zip].to_s.strip.presence || DEFAULT_ZIP
-    @cars = []
+    @auctions = []
 
     return unless @search_submitted
 
-    @cars = AutotraderCarSearch.new(
+    @auctions = LandAuctionSearch.new(
       query: @query,
       max_price: @max_price,
       zip: @zip

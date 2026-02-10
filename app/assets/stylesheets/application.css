@@ -27,13 +27,13 @@ body {
   box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
 }
 
-.car-image {
+.auction-image {
   height: 100%;
   min-height: 190px;
   object-fit: cover;
 }
 
-.car-image-placeholder {
+.auction-image-placeholder {
   align-items: center;
   background: #eceff4;
   color: #6b7280;

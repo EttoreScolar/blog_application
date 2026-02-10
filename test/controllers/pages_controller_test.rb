@@ -5,7 +5,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   test "should get home" do
     get root_url
     assert_response :success
-    assert_select "h1", /Busca de carros baratos/
+    assert_select "h1", /Busca de leiloes de terrenos/
   end
 
   test "should get about" do
@@ -14,23 +14,25 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should show search results" do
-    fake_listing = AutotraderCarSearch::Listing.new(
-      title: "Used 2013 Honda Civic EX",
-      price: 9799,
-      location: "Columbus, OH",
-      mileage: "97,916",
-      link: "https://www.autotrader.com/cars-for-sale/vehicle/123",
-      image_url: "https://images.example.com/civic.jpg"
+    fake_listing = LandAuctionSearch::Listing.new(
+      title: "Parcel 9 PIN#24-006-2502",
+      source: "PublicSurplus",
+      price: 1055,
+      location: "MN",
+      time_left: "22 hours 37 mins",
+      link: "https://www.publicsurplus.com/sms/auction/view?auc=3884819",
+      image_url: "https://images.example.com/parcel.jpg"
     )
 
     fake_service = Struct.new(:call).new([fake_listing])
 
-    AutotraderCarSearch.stub :new, ->(**_args) { fake_service } do
-      get root_url, params: { search: "1", query: "Civic", max_price: "10000", zip: "43085" }
+    LandAuctionSearch.stub :new, ->(**_args) { fake_service } do
+      get root_url, params: { search: "1", query: "parcel", max_price: "2000", zip: "" }
     end
 
     assert_response :success
-    assert_select "h2", /Resultados encontrados: 1/
-    assert_select "h3", /Honda Civic/
+    assert_select "h2", /Leiloes encontrados: 1/
+    assert_select "h3", /Parcel 9/
+    assert_select ".badge", /PublicSurplus/
   end
 end

@@ -1,20 +1,24 @@
-# Buscador de Carros Baratos (Ruby on Rails)
+# Buscador de Leiloes de Terrenos (Ruby on Rails)
 
-Aplicacao Rails para procurar **carros baratos na internet** e exibir os anuncios em uma pagina web.
+Aplicacao Rails para procurar **leiloes de terrenos em varios sites da internet** e exibir os resultados em uma pagina web unica.
 
 ## Como funciona
 
 - Interface web com filtros:
-  - palavra-chave (modelo, marca, etc.)
+  - palavra-chave
   - preco maximo
-  - CEP/ZIP
-- Busca online em anuncios da internet (Autotrader)
-- Exibicao dos resultados com:
+  - regiao/ZIP (opcional)
+- Busca online em multiplas fontes:
+  - eBay (categoria de leiloes de terrenos)
+  - PublicSurplus (real estate auctions)
+  - Bid4Assets (featured property auctions)
+- Exibicao consolidada de resultados com:
   - titulo
-  - preco
+  - fonte
+  - preco atual (quando informado)
   - localizacao
-  - quilometragem
-  - link para o anuncio original
+  - tempo restante (quando informado)
+  - link para o leilao original
 
 ## Requisitos
 
@@ -40,6 +44,6 @@ bin/rails test
 
 ## Estrutura principal
 
-- `app/services/autotrader_car_search.rb`: servico de busca e parse dos anuncios
-- `app/controllers/pages_controller.rb`: recebe os filtros e aciona o servico
-- `app/views/pages/home.html.erb`: pagina de busca e lista de resultados
+- `app/services/land_auction_search.rb`: agrega e parseia resultados de multiplos sites
+- `app/controllers/pages_controller.rb`: recebe filtros e aciona o servico
+- `app/views/pages/home.html.erb`: pagina unica de busca e listagem

@@ -1,64 +1,68 @@
 <div class="container py-4">
   <section class="hero mb-4">
-    <h1 class="mb-3">Busca de carros baratos na internet</h1>
+    <h1 class="mb-3">Busca de leiloes de terrenos em varios sites</h1>
     <p class="text-muted mb-0">
-      Use os filtros abaixo para procurar carros a venda na internet e comparar as melhores oportunidades.
+      Pesquise oportunidades em multiplas fontes online na mesma pagina.
+      Fontes atuais: <strong>eBay</strong>, <strong>PublicSurplus</strong> e <strong>Bid4Assets</strong>.
     </p>
   </section>
 
   <section class="search-form card p-3 mb-4">
     <%= form_with url: root_path, method: :get, local: true, class: "row g-3 align-items-end" do |form| %>
       <div class="col-md-5">
-        <%= form.label :query, "Modelo ou palavra-chave", class: "form-label" %>
-        <%= form.text_field :query, value: @query, class: "form-control", placeholder: "Ex.: Civic, Corolla, SUV" %>
+        <%= form.label :query, "Palavra-chave", class: "form-label" %>
+        <%= form.text_field :query, value: @query, class: "form-control", placeholder: "Ex.: parcel, florida, tax sale" %>
       </div>
 
       <div class="col-md-3">
         <%= form.label :max_price, "Preco maximo (USD)", class: "form-label" %>
-        <%= form.number_field :max_price, value: @max_price, min: 1000, step: 500, class: "form-control" %>
+        <%= form.number_field :max_price, value: @max_price, min: 1000, step: 1000, class: "form-control" %>
       </div>
 
       <div class="col-md-2">
-        <%= form.label :zip, "CEP/ZIP", class: "form-label" %>
-        <%= form.text_field :zip, value: @zip, class: "form-control", maxlength: 10 %>
+        <%= form.label :zip, "Regiao/ZIP (opcional)", class: "form-label" %>
+        <%= form.text_field :zip, value: @zip, class: "form-control", maxlength: 20 %>
       </div>
 
       <div class="col-md-2">
-        <%= form.button "Buscar carros", name: "search", value: "1", class: "btn btn-primary w-100" %>
+        <%= form.button "Buscar leiloes", name: "search", value: "1", class: "btn btn-primary w-100" %>
       </div>
     <% end %>
   </section>
 
   <% if @search_submitted %>
     <section>
-      <h2 class="h4 mb-3">Resultados encontrados: <%= @cars.size %></h2>
+      <h2 class="h4 mb-3">Leiloes encontrados: <%= @auctions.size %></h2>
 
-      <% if @cars.any? %>
+      <% if @auctions.any? %>
         <div class="row g-3">
-          <% @cars.each do |car| %>
+          <% @auctions.each do |auction| %>
             <div class="col-12 col-lg-6">
               <article class="card result-card h-100">
                 <div class="row g-0 h-100">
                   <div class="col-md-4">
-                    <% if car.image_url.present? %>
-                      <img src="<%= car.image_url %>" class="img-fluid rounded-start car-image" alt="<%= car.title %>">
+                    <% if auction.image_url.present? %>
+                      <img src="<%= auction.image_url %>" class="img-fluid rounded-start auction-image" alt="<%= auction.title %>">
                     <% else %>
-                      <div class="car-image-placeholder">Sem imagem</div>
+                      <div class="auction-image-placeholder">Sem imagem</div>
                     <% end %>
                   </div>
                   <div class="col-md-8">
                     <div class="card-body d-flex flex-column h-100">
-                      <h3 class="h6 card-title"><%= car.title %></h3>
+                      <div class="mb-2">
+                        <span class="badge bg-secondary"><%= auction.source %></span>
+                      </div>
+                      <h3 class="h6 card-title"><%= auction.title %></h3>
                       <p class="mb-1 fw-bold text-success">
-                        <%= number_to_currency(car.price, unit: "$", precision: 0, delimiter: ",") %>
+                        <%= auction.price.present? ? number_to_currency(auction.price, unit: "$", precision: 0, delimiter: ",") : "Preco nao informado" %>
                       </p>
-                      <p class="mb-1 text-muted"><strong>Local:</strong> <%= car.location %></p>
+                      <p class="mb-1 text-muted"><strong>Local:</strong> <%= auction.location %></p>
                       <p class="mb-3 text-muted">
-                        <strong>Quilometragem:</strong>
-                        <%= car.mileage.present? ? "#{car.mileage} mi" : "Nao informada" %>
+                        <strong>Tempo restante:</strong>
+                        <%= auction.time_left.presence || "Nao informado" %>
                       </p>
                       <div class="mt-auto">
-                        <%= link_to "Ver anuncio", car.link, class: "btn btn-outline-primary btn-sm", target: "_blank", rel: "noopener noreferrer" %>
+                        <%= link_to "Abrir leilao", auction.link, class: "btn btn-outline-primary btn-sm", target: "_blank", rel: "noopener noreferrer" %>
                       </div>
                     </div>
                   </div>
@@ -69,13 +73,13 @@
         </div>
       <% else %>
         <div class="alert alert-warning mb-0" role="alert">
-          Nenhum anuncio encontrado para os filtros informados. Tente ampliar o preco maximo ou mudar o termo.
+          Nenhum leilao de terreno encontrado para os filtros informados. Tente mudar a palavra-chave ou aumentar o preco maximo.
         </div>
       <% end %>
     </section>
   <% else %>
     <div class="alert alert-info mb-0" role="alert">
-      Preencha os filtros e clique em <strong>Buscar carros</strong> para iniciar a pesquisa.
+      Preencha os filtros e clique em <strong>Buscar leiloes</strong> para iniciar a pesquisa.
     </div>
   <% end %>
 </div>
